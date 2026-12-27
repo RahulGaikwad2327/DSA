@@ -12,31 +12,30 @@
  * @return {ListNode}
  */
 var reverseBetween = function(head, left, right) {
-    let stack =[];
-    let current = head;
-    position = 1;
+    let dummy =new ListNode(0);
+    dummy.next = head;
 
-    while(current != null){
-        if(position >= left && position <= right){
-            stack.push(current.val);
-        }
-        current = current.next;
-        position++;
+    let beforeleft = dummy;
 
+    for(let i = 0; i< left -1; i++){
+        beforeleft = beforeleft.next;
     }
 
-       current = head;
-       position = 1;
+    let start = beforeleft.next;
+    let prev = null;
+    let current = start;
 
-       while(current != null){
-        if(position >= left && position <= right){
-            current.val = stack.pop();
-        }
-        current = current.next;
-        position++;
-
-       }
-
-       return head;
+    for(let i = 0; i< right - left +1; i++){
+        let nextNode = current.next;
+        current.next = prev;
+        prev = current;
+        current = nextNode;
+    }
     
+    beforeleft.next = prev;
+    start.next = current
+
+
+
+    return dummy.next;
 };
