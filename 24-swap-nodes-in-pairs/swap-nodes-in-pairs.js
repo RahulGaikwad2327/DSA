@@ -1,28 +1,29 @@
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @return {ListNode}
+ */
 var swapPairs = function(head) {
 
-    if(head === null || head.next === null){
-        return head;
+    let dummy = new ListNode(0);
+    dummy.next = head
+    let prev = dummy;
+
+    while(prev.next !== null && prev.next.next) {
+        let first = prev.next;
+        let second = prev.next.next;
+        first.next = second.next;
+        second.next = first;
+        prev.next = second;
+        prev = first;
     }
 
-    let arr = [];
-    let current = head;
-
-    while(current != null){
-        arr.push(current);
-        current = current.next;
-    }
-
-    for(let i = 0; i + 1 < arr.length; i += 2){
-        let temp = arr[i];
-        arr[i] = arr[i+1];
-        arr[i+1] = temp;
-    }
-
-    for(let i = 0; i < arr.length - 1; i++){
-        arr[i].next = arr[i+1];
-    }
-
-    arr[arr.length-1].next = null;
-
-    return arr[0];
+    return dummy.next;
+    
 };
